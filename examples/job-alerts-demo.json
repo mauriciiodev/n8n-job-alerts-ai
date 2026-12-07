@@ -1,0 +1,47 @@
+{
+  "name": "Job Alerts — demonstração offline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b8eb30ac-84dc-4f8f-ac25-03493c4219ac",
+      "name": "Executar demonstração",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Demonstração local: dados fictícios, sem Gemini, WhatsApp ou credenciais.\nconst vagas = [\n  {titulo: 'Analista de Infraestrutura', local: 'Remoto', categoria: 'infraestrutura', link: 'https://example.invalid/vaga/1'},\n  {titulo: 'Analista de Suporte', local: 'Rio de Janeiro', categoria: 'suporte', link: 'https://example.invalid/vaga/2'},\n  {titulo: 'Representante Comercial', local: 'Outra cidade', categoria: 'comercial', link: 'https://example.invalid/vaga/3'}\n];\nconst aprovadas = vagas.filter(v => ['infraestrutura', 'suporte', 'automação'].includes(v.categoria) && ['Remoto', 'Rio de Janeiro'].includes(v.local));\nreturn aprovadas.map(v => ({json: {...v, mensagem: v.titulo + ' | ' + v.local + '\\n' + v.link, demo: true}}));"
+      },
+      "id": "f14b7fc0-c948-4d28-a350-553ef4f686df",
+      "name": "Filtrar vagas fictícias",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Executar demonstração": {
+      "main": [
+        [
+          {
+            "node": "Filtrar vagas fictícias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
