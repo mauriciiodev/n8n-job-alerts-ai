@@ -53,5 +53,15 @@ Por motivos de privacidade e segurança, este repositório não contém credenci
 
 ---
 
+## Demonstração segura (sem credenciais)
+
+O [workflow de exemplo](examples/job-alerts-demo.json) é uma versão didática e independente da automação descrita acima. Ele utiliza três vagas fictícias, aplica um filtro determinístico e prepara a mensagem de duas oportunidades. Não contém nós de e-mail, Gemini ou envio de WhatsApp, e não executa chamadas externas.
+
+1. Importe o JSON no n8n (Import from File).
+2. Execute manualmente o workflow.
+3. Inspecione a saída do nó **Filtrar vagas fictícias**.
+
+A demonstração não é uma exportação da automação privada nem substitui o filtro por IA. A importação e execução em uma instância real do n8n ainda precisam ser verificadas.
+
 ## 📸 Preview do Fluxo
 <img width="1591" height="812" alt="image" src="https://github.com/user-attachments/assets/e62fb32e-a438-49e8-8a3a-887bbb4121be" />
